@@ -1,0 +1,32 @@
+Architectures: amd64 arm64
+Codename: dev
+Components: main
+Date: Mon, 30 Nov 2026 05:37:07 +0000
+Description: GlassOS updates (dev)
+Label: GlassOS
+Origin: GlassOS
+Suite: dev
+MD5Sum:
+ 7d08f28663e81f8aae51ee03d0e04e45             2391 Release
+ e9785eea8ed949adbc828e98a15a81b8             3325 main/binary-amd64/Packages
+ 18b757107f4db6fa0e78ffbb3f5c87d3             1736 main/binary-amd64/Packages.gz
+ 975019052b834c2dff4bb0f7584de145             3209 main/binary-arm64/Packages
+ c3ac23038f7103e1b4690fb0e5a1d016             1693 main/binary-arm64/Packages.gz
+SHA1:
+ d340a9a210e6214fe85a41d845a63f015e688714             2391 Release
+ 7210ae0f0333cdd60ba4a1ed43b06134a0e1e080             3325 main/binary-amd64/Packages
+ d06d5bf6b34090df2009e5534dde2f70eb0507f9             1736 main/binary-amd64/Packages.gz
+ f3e267ac5fdbb5f9997721e8011d8f036d849070             3209 main/binary-arm64/Packages
+ b4642c61f822d4c779ac1e009040b6e7e7fd6f98             1693 main/binary-arm64/Packages.gz
+SHA256:
+ 1944188cadea60e260a6f1fdd9ecd93e0852a442a9415d1996bdd275ef59aac6             2391 Release
+ 470364f2c5ab1f2bac67faf8df7ca47850419da1638b772212023f656f0d2658             3325 main/binary-amd64/Packages
+ bed2a8fec0633b71ffb85fd3d611c9312461e5c552258a765a3287cb8c132953             1736 main/binary-amd64/Packages.gz
+ 9e3c232e03e295951cad65737028ae7b3c729581cf6af9dbc7a17ef1f8168fcf             3209 main/binary-arm64/Packages
+ 5660af8ee4b2b926086b03c9058f50bb955f4f9158a1b8a3619322f43e477ad7             1693 main/binary-arm64/Packages.gz
+SHA512:
+ e8884833d1cad52fe764c9b9af3a30e6a82ae9c29c91627622201b71af8d8a58530114d05be235fb67e1b085cf11012b7087cfaf46129775aa47cdf1a7e5ff4e             2391 Release
+ 1b32e05c5d0baa521408c126eb7538710f6f173d5b39eac665b1c447fb8eae943b1dbb3d248d56f4069a2a844d83d6ee0fd21c57152c70c27e68965b3bbc5c1a             3325 main/binary-amd64/Packages
+ c49b26263df0d3d891b2d58c5815413811c67865656505be83f9c5a749cf017086cc7e357d3dd06160d2f041286be865d64675ee128892d26ec68c0894fa0a6d             1736 main/binary-amd64/Packages.gz
+ b4899b82dca6667d8317a8f2dcc2be3d4bbe756caf0af2ac6371fc346047528b941c5d09c6fcb265abe90434a91a0d0cdb63866be083a1e98b8cf7832cbcf009             3209 main/binary-arm64/Packages
+ 8cbb34891c677c45d137d8dbb1e9abc908f1e0fa9f134c59f8cf18d72ba3e71822698a725fca33673bc72f69bb9e6cb3a942d24df5adc4a44b8e5e396017f06c             1693 main/binary-arm64/Packages.gz

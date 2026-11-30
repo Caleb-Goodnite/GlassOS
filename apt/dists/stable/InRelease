@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Mon, 30 Nov 2026 05:37:51 +0000
+Description: GlassOS updates (stable)
+Label: GlassOS
+Origin: GlassOS
+Suite: stable
+MD5Sum:
+ 8af9e58e670044b34c5a437ff7a3d3e3             2400 Release
+ c555e6f1f2c34760b9c78c8a11985788             3328 main/binary-amd64/Packages
+ ef6d9dcb1ab4112e22faa672bc4d55ce             1737 main/binary-amd64/Packages.gz
+ f1de58237d34d3ae392fe62beb859f71             3212 main/binary-arm64/Packages
+ 988c1f17936d596e491845485a4ef10b             1692 main/binary-arm64/Packages.gz
+SHA1:
+ cfde26beca76f970b57500b9d96d53ef21eaef09             2400 Release
+ d574b76c902df755906754ba4f72a6ca6aaf60d0             3328 main/binary-amd64/Packages
+ 433f2eac40794cb98c53b68692e718fc2d48520f             1737 main/binary-amd64/Packages.gz
+ accc40c314081530cfbca19c925838271eb72df2             3212 main/binary-arm64/Packages
+ d3f7df9c2f9410ea9e8b4e92caa0d739e862442f             1692 main/binary-arm64/Packages.gz
+SHA256:
+ 00fbae0d9478bfd32b6aae0d4dd717045d95c158eaa6e7d35665946ad1cb103e             2400 Release
+ 485ea5eb29b7a4687e5fb4222bdd2d57f8fb5217430c7e4fc0e08601c7012b56             3328 main/binary-amd64/Packages
+ 4380698fb4431dc4db7a9c7ca81dc1c53f825cd0e7f92766fd95ef6864019cf5             1737 main/binary-amd64/Packages.gz
+ 0755d8aae8a74440782d1f28fdd04e7f160b7fd4dad7d6d5d20529e556a384a6             3212 main/binary-arm64/Packages
+ da90ab3115c5d2b7e6a96a59af28a775b263906f874e94a5caf94737950af19b             1692 main/binary-arm64/Packages.gz
+SHA512:
+ 9bcc58726d1069b26c8072f13bab672919e6640ee12ffda86660763ce48dfd78d621244fe0c9ebd05dd8f22d6fb6276eae3b1a4c9da5fe6fd11b79fc64709d32             2400 Release
+ bf1bb6ea89dbfe5a2233722cfc1a6836387d63bdeee6915dc96d9785e5c1e5f0af7a9da4806f1b07e7cf06c41276f84c893ee7829d259d5aa7e64061e0bc5d8c             3328 main/binary-amd64/Packages
+ 70fe6b5348ad4813d9614fd871e2fc4e5ce682b4e5c24a9b9c29d76f0ed4450925fda0fceb15e683a3c8265d83e9277d0d58ebbc70bfbdb0a2198c4167b42c89             1737 main/binary-amd64/Packages.gz
+ 7a94f7e281509e2eab8bb2cfbe48c986befabf906212a4bdcb2c7f5b68fb724bda956ea7f4b3dbc6bb078d65b507aea9f61d2badf9460c8e0163f536e110c0b1             3212 main/binary-arm64/Packages
+ 9b73aed8c1b053fca0d7d7d3fd786b9220de010520600f9f680641ca65c00347c9ea2e3f11e72472a7c999a968f7578e79338bf82bf25bc1bf3b4e35a62a570a             1692 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRMQiwQ5tdnyGPJ69/VN7e5Ia6NVQUCaw0LrwAKCRDVN7e5Ia6N
+VfPwAP9OrJvPdZHapnFWiCwtH7jrVHLdBxbICcd357VunuAJ5QEA4UX2WJI3yVRD
+l4YGpOncA4XbLD1G2N29BE5/VZKF1AA=
+=aUwH
+-----END PGP SIGNATURE-----

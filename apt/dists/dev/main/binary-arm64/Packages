@@ -1,0 +1,32 @@
+Package: glassos-desktop
+Architecture: arm64
+Version: 1:100+2.2.2
+Priority: optional
+Section: misc
+Maintainer: GlassOS <https://github.com/Caleb-Goodnite/GlassOS>
+Installed-Size: 20516
+Depends: adwaita-icon-theme, alsa-utils, bash-completion, bibata-cursor-theme, bluez, brightnessctl, ca-certificates, cage, cdrskin, curl, dbus-user-session, dconf-gsettings-backend, dosfstools, e2fsprogs, efibootmgr, eject, exfatprogs, fdisk, ffmpeg, firefox-esr, firmware-atheros, firmware-brcm80211, firmware-iwlwifi, firmware-linux-free, firmware-realtek, flatpak, fonts-dejavu-core, fonts-font-awesome, fonts-inter, fonts-jetbrains-mono, fonts-noto-color-emoji, foot, fuzzel, gir1.2-flatpak-1.0, gir1.2-gtk-4.0, gir1.2-gtk4layershell-1.0, gir1.2-webkit-6.0, greetd, grim, grub-common, grub-efi-arm64-bin, grub2-common, gsettings-desktop-schemas, gstreamer1.0-gl, gstreamer1.0-libav, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-ugly, gvfs, hypridle, hyprland, hyprland-guiutils, hyprlock, imv, initramfs-tools, iproute2, iputils-ping, less, libcanberra-gtk3-module, libegl1, libgl1, libgl1-mesa-dri, libgles2, libgtk4-layer-shell0, libnotify-bin, libpam-systemd, librsvg2-common, libsox-fmt-alsa, libsox-fmt-base, libsox-fmt-mp3, libspa-0.2-bluetooth, linux-image-arm64, live-boot, locales, lsof, mako-notifier, mate-polkit, mousepad, nano, network-manager, nftables, ntfs-3g, os-prober, papirus-icon-theme, parted, pciutils, pipewire, pipewire-alsa, pipewire-pulse, pkexec, playerctl, plymouth, plymouth-label, polkitd, procps, psmisc, pulsemixer, python3, python3-gi, python3-gi-cairo, python3-gst-1.0, python3-pyudev, rsync, rtkit, shared-mime-info, slurp, sox, squashfs-tools, sudo, swaybg, systemd-sysv, systemd-timesyncd, thunar, tlp, tuigreet, udev, udisks2, usbutils, waybar, wireplumber, wl-clipboard, wpasupplicant, xdg-desktop-portal, xdg-desktop-portal-gtk, xdg-user-dirs, xdg-utils, xorriso, xwayland, xz-utils, zstd
+Filename: pool/main/dev/glassos-desktop_100+2.2.2_arm64.deb
+Size: 11789884
+MD5sum: 4cbd3eb3909a18e5038a88f3a1f8d95a
+SHA1: ae819cf0c61b9c5bd94c3cda63c725bfcc48a8c6
+SHA256: 9f4df76f6ba07f4e17f8d3042aa78505f4caa9b02d9a5ddb3a03ad29422903cf
+SHA512: 9f65e28807b622d690d490143b2c38e3fbcadd7d8855df0f0f870a256b892b178fdd19419811c3a367ea7bb47bb439de2e79a4658edce2150820b56ab857e45a
+Homepage: https://github.com/Caleb-Goodnite/GlassOS
+Description: GlassOS 2.2.2 (Prism) desktop
+ * Prepare GlassOS 2.2.2 release
+ * Disc Burner: burn M4A, F4A, AAC and ALAC music to CDs
+ * Music: handle audio CD launches
+ * Music: ignore non-audio file selections
+ * Add Glass Music player
+ * Glass Browser: keep cookies after it closes, so you stay signed in
+ * Build: let a reused rootfs pick up new Hyprland libraries
+ * Prepare GlassOS 2.2.1 release
+ * Desktop: discs and USB drives show on the desktop, right-click to eject
+ * Disc Burner: burn files, music CDs and disc images, save and erase discs
+ * Prepare GlassOS 2.2.0 release
+ * Pointer: draw it in software so it shows on every graphics chip
+ * Disk Utility: see and change disks and partitions
+ * Glass Browser: play YouTube and other streamed video
+ * Boot sound: play once, all the way through
+
