@@ -438,7 +438,11 @@ class BrowserApp(Gtk.Application):
         os.makedirs(CACHE, exist_ok=True)
         self.session = WebKit.NetworkSession.new(DATA, CACHE)
         self.session.set_itp_enabled(True)
-        self.session.get_cookie_manager().set_accept_policy(WebKit.CookieAcceptPolicy.NO_THIRD_PARTY)
+        cookies = self.session.get_cookie_manager()
+        cookies.set_accept_policy(WebKit.CookieAcceptPolicy.NO_THIRD_PARTY)
+        # WebKit keeps cookies in memory unless told where to save them, which signed you out of
+        # every site each time the browser closed
+        cookies.set_persistent_storage(os.path.join(DATA, "cookies.sqlite"), WebKit.CookiePersistentStorage.SQLITE)
         self.session.connect("download-started", self.on_download)
         pw = Gio.SimpleAction.new("private-window", None)
         pw.connect("activate", lambda *_: self.new_window(private=True))
