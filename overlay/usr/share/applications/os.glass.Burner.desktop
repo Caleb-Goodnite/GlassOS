@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Disc Burner
+Comment=Burn files, music or disc images to a CD, DVD or Blu-ray
+Exec=glass-burner %F
+Icon=media-optical
+Terminal=false
+Categories=AudioVideo;DiscBurning;Utility;GTK;
+MimeType=application/x-cd-image;application/vnd.efi.iso;
+Keywords=cd;dvd;bluray;burn;disc;iso;music cd;audio cd;erase;
+StartupWMClass=os.glass.Burner

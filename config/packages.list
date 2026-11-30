@@ -118,6 +118,9 @@ wl-clipboard                # copy/paste from the terminal
 brightnessctl               # screen brightness keys
 playerctl                   # media keys (play/pause/next)
 libnotify-bin               # notify-send: lets scripts show notifications
+xorriso                     # Disc Burner: writes files and disc images to CDs, DVDs and Blu-rays
+cdrskin                     # Disc Burner: writes music CDs
+eject                       # Disc Burner and the Eject key: open the disc drive
 xdg-utils                   # "open this file with the right app"
 xdg-user-dirs               # creates Documents, Downloads, Pictures...
 shared-mime-info            # knows what kind of file is what
