@@ -116,6 +116,9 @@ stage_rootfs() {
   log "Installing/refreshing packages"
   mount_chroot
   in_chroot apt-get update
+  # A rootfs left from an earlier build has Hyprland and its libraries held (configure-system holds
+  # them for the title-bar plugin). Let them move to today's backports; setup holds them again.
+  in_chroot sh -c 'held=$(apt-mark showhold); [ -z "$held" ] || apt-mark unhold $held >/dev/null'
   in_chroot apt-get -y full-upgrade   # include every security/bug-fix update
   # shellcheck disable=SC2086
   in_chroot apt-get install -y ${main//,/ }
