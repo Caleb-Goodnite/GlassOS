@@ -14,7 +14,7 @@ installed and confirmed working on desktop hardware, in addition to virtual mach
 | Boot splash | Plymouth theme: logo, progress bar, boot sound |
 | Login screen | `glass-greeter`: a GTK login screen for greetd, running in the `cage` compositor. The text login (`tuigreet`) takes over if it can't start. |
 | Desktop | Hyprland (window manager), Waybar (top bar), a GlassOS dock, mako (notifications), hyprlock (lock screen) |
-| GlassOS apps | Glass Lens, Settings, App Store (Flathub), Browser (WebKitGTK), Calculator, Sound Packs, Help |
+| GlassOS apps | Glass Lens, Settings, App Store (Flathub), Browser (WebKitGTK), Calculator, Music, Sound Packs, Help |
 | Other apps | Files (Thunar), Terminal (foot), Text Editor (Mousepad), Image Viewer (imv), Firefox ESR |
 | Installer | `glass-install`: a guided terminal installer that erases one disk and installs GlassOS on it |
 
