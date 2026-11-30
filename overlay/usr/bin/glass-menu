@@ -4,6 +4,7 @@ items="  About This Computer
   System Settings
   Glass Lens - What's Using My Computer
   Sound Packs
+  Music
   App Store
   Change Wallpaper
   Software Updates
@@ -21,6 +22,7 @@ case "$choice" in
   *"Glass Lens"*) exec glass-launch glass-lens ;;
   *Settings*)    exec glass-launch glass-settings ;;
   *"Sound Packs"*) exec glass-launch glass-lens --page sounds ;;
+  *"Music"*)      exec glass-launch glass-music ;;
   *Wallpaper*)   exec glass-launch glass-settings --page appearance ;;
   *Updates*)     exec glass-launch glass-settings --page updates ;;
   *"App Store"*) exec glass-launch glass-store ;;

@@ -153,14 +153,19 @@ firefox-esr                 # full web browser for sites that need it (telemetry
 gir1.2-webkit-6.0           # the web engine inside Glass Browser (WebKitGTK)
 gstreamer1.0-plugins-bad    # lets Glass Browser stream video: YouTube needs its Opus parser, and it decodes H.264, AAC and AV1
 gstreamer1.0-gl             # Glass Browser draws video frames on the graphics card
+gstreamer1.0-plugins-base   # Glass Music: core audio decoders and playback support
+gstreamer1.0-plugins-good   # Glass Music: common WAV, Ogg and container formats
+gstreamer1.0-plugins-ugly   # Glass Music: MP3 and other restricted-format decoders
+gstreamer1.0-libav          # Glass Music: additional FFmpeg-backed audio decoders
 flatpak                     # installs apps from the App Store (Flathub), each in its own sandbox
 gir1.2-flatpak-1.0          # lets the App Store drive Flatpak and show download progress
 xdg-desktop-portal          # lets sandboxed apps ask for a file, a link or the screen, through you
 xdg-desktop-portal-gtk      # the file picker and light/dark preference those apps see
 
-## GlassOS's own tools (Glass Lens, Settings, Calculator, Browser, dock, sound system)
+## GlassOS's own tools (Glass Lens, Settings, Calculator, Browser, Music, dock, sound system)
 python3                     # runs the GlassOS apps, the dock and the sound daemon
 python3-gi                  # GTK bindings for Python
+python3-gst-1.0             # GStreamer bindings for Glass Music
 gir1.2-gtk-4.0              # GTK 4 toolkit
 python3-gi-cairo            # drawing charts in Glass Lens
 python3-pyudev              # sound daemon: hears USB plug/unplug

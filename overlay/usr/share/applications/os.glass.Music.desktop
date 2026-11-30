@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+GenericName=Music Player
+Comment=Play music from your computer or mounted media
+Exec=glass-music %U
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=music;audio;song;player;playlist;usb;dvd;
+MimeType=audio/aac;audio/flac;audio/mpeg;audio/mp4;audio/ogg;audio/opus;audio/vnd.rn-realaudio;audio/wav;audio/x-aac;audio/x-aiff;audio/x-flac;audio/x-m4a;audio/x-ms-wma;audio/x-opus+ogg;audio/x-wav;
+StartupWMClass=os.glass.Music
