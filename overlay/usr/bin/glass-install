@@ -332,7 +332,7 @@ inc() { chroot "$T" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/roo
 # your account replaces the live one
 inc userdel -r glass >/dev/null 2>&1 || true
 groups=""
-for g in sudo audio video render input netdev plugdev users; do
+for g in sudo audio video render input netdev plugdev users cdrom; do
   inc getent group "$g" >/dev/null && groups="${groups:+$groups,}$g"
 done
 inc useradd -m -s /bin/bash -c "$FULLNAME" -G "$groups" "$USERNAME"

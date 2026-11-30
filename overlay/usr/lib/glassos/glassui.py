@@ -152,6 +152,7 @@ button.round {{ border-radius: 99px; min-width: 32px; min-height: 32px; padding:
                {pill} }}
 button.round:hover {{ background-image: linear-gradient(180deg, alpha(#ffffff, 0.24), alpha(#ffffff, 0.14)); }}
 button.round:disabled {{ opacity: 0.35; }}
+button.pill:disabled {{ opacity: 0.4; }}
 entry.glass-entry, entry {{ background: alpha(#000000, 0.14); border: 1px solid alpha(#ffffff, 0.12);
                           border-bottom-color: alpha(#ffffff, 0.22);
                           box-shadow: inset 0 1px 2px alpha(#000000, 0.22);
