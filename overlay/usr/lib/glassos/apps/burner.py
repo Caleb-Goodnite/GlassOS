@@ -3,7 +3,7 @@
 image file, and erase rewritable discs.
 
 Writing goes through xorriso (files, disc images, erasing) and cdrskin (music CDs), both from
-libburn. Music files are turned into CD audio with sox first. The person at the computer can use
+libburn. Music files are turned into CD audio with ffmpeg first. The person at the computer can use
 the drive without a password: systemd gives the active session access to optical drives (its
 "uaccess" rule). What's in the drive comes from udev (cdrom_id), which reads it without spinning
 the disc up again.
@@ -24,7 +24,8 @@ from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
 APP_ID = "os.glass.Burner"
 CACHE = os.path.join(GLib.get_user_cache_dir(), "glass-burner")
-AUDIO_EXT = (".mp3", ".flac", ".ogg", ".oga", ".opus", ".wav", ".aiff", ".aif")
+AUDIO_EXT = (".mp3", ".flac", ".m4a", ".f4a", ".aac", ".alac", ".mp4", ".ogg", ".oga", ".opus", ".wav",
+             ".aiff", ".aif", ".wma", ".ape", ".wv")
 CD_SECONDS = 79 * 60 + 57                  # an 80-minute CD-R, less the gaps cdrskin leaves
 
 # udev's names for disc types, most specific first, with a plain name and a nominal size
@@ -178,7 +179,8 @@ def tree_size(path):
 
 
 def duration(path):
-    out = subprocess.run(["soxi", "-D", path], capture_output=True, text=True).stdout.strip()
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
     try:
         return float(out)
     except ValueError:
@@ -402,7 +404,7 @@ class MusicPage(Page):
         row.append(ui.spacer())
         row.append(ui.button("Add music…", self.add, "pill"))
         self.append(row)
-        self.append(self.item_list("Drag music files here (MP3, FLAC, Ogg, WAV), or use Add music.", self.add_paths))
+        self.append(self.item_list("Drag music files here (MP3, M4A, FLAC, Ogg, WAV), or use Add music.", self.add_paths))
         self.append(self.footer("Burn", self.burn))
         self.refresh()
 
@@ -488,7 +490,8 @@ class MusicPage(Page):
         for n, (path, _s) in enumerate(self.tracks, 1):
             wav = os.path.join(work, f"{n:02d}.wav")
             wavs.append(wav)
-            steps.append(("cmd", ["sox", "-q", path, "-r", "44100", "-b", "16", "-c", "2", "-e", "signed-integer", wav],
+            steps.append(("cmd", ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", path, "-vn", "-map_metadata", "-1", "-fflags", "+bitexact",
+                                   "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", "-flags:a", "+bitexact", wav],
                           f"Getting track {n} of {len(self.tracks)} ready…"))
         burn = ["cdrskin", "-v", f"dev={disc.dev}", "-dao", "-eject"]
         if disc.rewritable:
@@ -852,7 +855,7 @@ class BurnerWindow(Gtk.ApplicationWindow):
         job["i"] += 1
         self.work_step.set_text(text)
         base, span = (job["i"] - 1) / job["n"], 1 / job["n"]
-        if job["n"] > 1 and kind == "cmd" and what[0] == "sox":
+        if job["n"] > 1 and kind == "cmd" and what[0] == "ffmpeg":
             span = 0.4 / (job["n"] - 1)            # getting tracks ready is quick next to writing them
             base = span * (job["i"] - 1)
         elif job["n"] > 1 and kind == "cmd" and what[0] == "cdrskin":
