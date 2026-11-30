@@ -293,12 +293,18 @@ class MusicWindow(Gtk.ApplicationWindow):
         added = 0
         for file in files:
             try:
-                is_directory = file.query_file_type(Gio.FileQueryInfoFlags.NONE, None) == Gio.FileType.DIRECTORY
+                info = file.query_info(
+                    "standard::type,standard::content-type",
+                    Gio.FileQueryInfoFlags.NONE,
+                    None,
+                )
             except GLib.Error:
                 continue
-            if is_directory:
+            if info.get_file_type() == Gio.FileType.DIRECTORY:
                 candidates = iter_audio_files(file)
             else:
+                if not is_audio_name(file.get_basename() or "", info.get_content_type() or ""):
+                    continue
                 candidates = (file,)
             for candidate in candidates:
                 uri = candidate.get_uri()
