@@ -292,26 +292,31 @@ class MusicWindow(Gtk.ApplicationWindow):
         existing = {track["uri"] for track in self.tracks}
         added = 0
         for file in files:
-            try:
-                info = file.query_info(
-                    "standard::type,standard::content-type",
-                    Gio.FileQueryInfoFlags.NONE,
-                    None,
-                )
-            except GLib.Error:
-                continue
-            if info.get_file_type() == Gio.FileType.DIRECTORY:
-                candidates = iter_audio_files(file)
-            else:
-                if not is_audio_name(file.get_basename() or "", info.get_content_type() or ""):
-                    continue
+            is_cd = file.get_uri().startswith("cdda://")
+            if is_cd:
                 candidates = (file,)
+            else:
+                try:
+                    info = file.query_info(
+                        "standard::type,standard::content-type",
+                        Gio.FileQueryInfoFlags.NONE,
+                        None,
+                    )
+                except GLib.Error:
+                    continue
+                if info.get_file_type() == Gio.FileType.DIRECTORY:
+                    candidates = iter_audio_files(file)
+                elif is_audio_name(file.get_basename() or "", info.get_content_type() or ""):
+                    candidates = (file,)
+                else:
+                    continue
             for candidate in candidates:
                 uri = candidate.get_uri()
                 if uri in existing:
                     continue
                 name = candidate.get_basename() or uri
-                self.tracks.append({"file": candidate, "uri": uri, "title": display_title(name), "name": name})
+                title = f"Track {name}" if uri.startswith("cdda://") else display_title(name)
+                self.tracks.append({"file": candidate, "uri": uri, "title": title, "name": name})
                 existing.add(uri)
                 added += 1
         self.render_tracks()
@@ -321,6 +326,20 @@ class MusicWindow(Gtk.ApplicationWindow):
                 self.play_index(0)
         elif not self.tracks:
             self.show_status("No audio files were found in that folder.")
+
+    def add_cd(self):
+        source = Gst.ElementFactory.make("cdiocddasrc", None)
+        if not source:
+            self.show_status("Audio CD playback is not available on this system.")
+            return
+        source.set_state(Gst.State.PAUSED)
+        source.get_state(5 * Gst.SECOND)
+        ok, count = source.query_duration(Gst.Format.get_by_nick("track"))
+        source.set_state(Gst.State.NULL)
+        if not ok or count < 1:
+            self.show_status("No audio tracks were found on the CD.")
+            return
+        self.add_files([Gio.File.new_for_uri(f"cdda://{track}") for track in range(1, int(count) + 1)])
 
     def render_tracks(self):
         ui.clear(self.list)
@@ -439,8 +458,31 @@ class MusicWindow(Gtk.ApplicationWindow):
 class MusicApp(Gtk.Application):
     def __init__(self):
         super().__init__(application_id="os.glass.Music", flags=Gio.ApplicationFlags.HANDLES_OPEN)
+        self.add_main_option("cd", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
+                             "Open the audio CD", None)
         Gst.init(None)
         self.player = Gst.ElementFactory.make("playbin", "player")
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        action = Gio.SimpleAction.new("open-cd", None)
+        action.connect("activate", lambda *_: self.open_cd())
+        self.add_action(action)
+
+    def do_handle_local_options(self, options):
+        if not options.contains("cd"):
+            return -1
+        self.register(None)
+        if self.get_is_remote():
+            self.activate_action("open-cd", None)
+            return 0
+        self.start_cd = True
+        return -1
+
+    def open_cd(self):
+        win = self.window()
+        win.present()
+        win.add_cd()
 
     def window(self):
         if not self.get_active_window():
@@ -449,7 +491,11 @@ class MusicApp(Gtk.Application):
         return self.get_active_window()
 
     def do_activate(self):
-        self.window().present()
+        if getattr(self, "start_cd", False):
+            self.start_cd = False
+            self.open_cd()
+        else:
+            self.window().present()
 
     def do_open(self, files, _n_files, _hint):
         win = self.window()
