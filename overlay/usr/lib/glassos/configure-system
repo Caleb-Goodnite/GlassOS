@@ -61,6 +61,15 @@ systemctl set-default graphical.target >/dev/null
 install -d -m 0755 -o _greetd -g _greetd /var/cache/glass-greeter
 # the login screen needs the GPU and input devices like any desktop
 for g in video render input; do getent group "$g" >/dev/null && usermod -aG "$g" _greetd; done
+# Printing: admins can add, remove and set up printers (CUPS lets the lpadmin group do that)
+if getent group lpadmin >/dev/null; then
+  for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do usermod -aG lpadmin "$u"; done
+fi
+# Finding printers on the network needs avahi to look, but it never has to tell the network
+# anything about this computer
+if [ -f /etc/avahi/avahi-daemon.conf ]; then
+  sed -i -e 's/^#\?disable-publishing=.*/disable-publishing=yes/' /etc/avahi/avahi-daemon.conf
+fi
 # "Updates only when you ask": no background downloads or installs
 systemctl disable apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1 || true
 cat > /etc/apt/apt.conf.d/20glassos-no-auto <<'EOF'

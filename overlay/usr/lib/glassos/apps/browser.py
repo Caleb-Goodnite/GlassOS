@@ -223,6 +223,7 @@ class BrowserWindow(Gtk.ApplicationWindow):
         sec1.append("New Private Window", "app.private-window")
         menu.append_section(None, sec1)
         sec2 = Gio.Menu()
+        sec2.append("Print…", "win.print")
         sec2.append("Find in Page", "win.find")
         sec2.append("Zoom In", "win.zoom-in")
         sec2.append("Zoom Out", "win.zoom-out")
@@ -273,6 +274,7 @@ class BrowserWindow(Gtk.ApplicationWindow):
             "back": lambda: self.cur().view.go_back(),
             "forward": lambda: self.cur().view.go_forward(),
             "find": self.show_find,
+            "print": lambda: WebKit.PrintOperation.new(self.cur().view).run_dialog(self),
             "zoom-in": lambda: self.zoom(0.1),
             "zoom-out": lambda: self.zoom(-0.1),
             "zoom-reset": lambda: self.zoom(None),
@@ -450,7 +452,7 @@ class BrowserApp(Gtk.Application):
         accels = {
             "win.new-tab": ["<Control>t"], "win.close-tab": ["<Control>w"], "win.focus-url": ["<Control>l", "F6"],
             "win.reload": ["<Control>r", "F5"], "win.back": ["<Alt>Left"], "win.forward": ["<Alt>Right"],
-            "win.find": ["<Control>f"], "win.zoom-in": ["<Control>plus", "<Control>equal"],
+            "win.find": ["<Control>f"], "win.print": ["<Control>p"], "win.zoom-in": ["<Control>plus", "<Control>equal"],
             "win.zoom-out": ["<Control>minus"], "win.zoom-reset": ["<Control>0"],
             "win.next-tab": ["<Control>Tab", "<Control>Page_Down"],
             "win.prev-tab": ["<Control><Shift>Tab", "<Control>Page_Up"],
