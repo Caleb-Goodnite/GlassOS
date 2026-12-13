@@ -33,7 +33,7 @@ add)
     for g in audio video render input netdev plugdev users; do
         getent group "$g" >/dev/null && groups="${groups:+$groups,}$g"
     done
-    [ "$kind" = admin ] && groups="$groups,sudo"
+    [ "$kind" = admin ] && groups="$groups,sudo" && getent group lpadmin >/dev/null && groups="$groups,lpadmin"
     useradd -m -s /bin/bash -c "$full" -G "$groups" "$user"
     printf '%s:%s\n' "$user" "$pass" | chpasswd
     for d in Desktop Documents Downloads Music Pictures Videos "Music/Sound Packs" Pictures/Screenshots; do

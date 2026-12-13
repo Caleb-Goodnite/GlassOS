@@ -16,6 +16,7 @@ import json
 import os
 import pwd
 import re
+import shlex
 import subprocess
 import sys
 import threading
@@ -595,6 +596,117 @@ class DisplaysPage(Page):
 
 
 # --------------------------------------------------------------------------- Sound
+class PrintersPage(Page):
+    """Printers come from CUPS. Wi-Fi printers (found with avahi) and USB ones (through ipp-usb)
+    that print without a driver show up by themselves; older ones are added with "Add a printer…"
+    (system-config-printer)."""
+    title, icon = "Printers", "printer-symbolic"
+    STATES = {"3": "Ready", "4": "Printing", "5": "Paused"}
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.header("Printers", "Printers on your Wi-Fi, or plugged in with USB, show up here by themselves. "
+                    "Print from any app with its Print button or Ctrl+P.")
+        self.card = ui.card()
+        self.list = vbox(0)
+        self.card.append(self.list)
+        self.msg = label("", "dim small", wrap=True)
+        self.msg.set_visible(False)
+        self.card.append(self.msg)
+        self.body.append(self.card)
+        more = ui.card("Printer not listed?", "Turn it on and connect it to the same Wi-Fi as this computer, or "
+                       "plug it in with USB. An older printer may need its driver: use Add a printer.")
+        row = hbox(8)
+        row.append(ui.button("Add a printer…", lambda: spawn(["glass-launch", "system-config-printer"])))
+        row.append(ui.button("Look again", self.refresh))
+        more.append(row)
+        self.body.append(more)
+        self.timer = None
+
+    def refresh(self):
+        def work():
+            code, out, err = run(["lpstat", "-e"], 10)
+            if code != 0 and not out and re.search(r"not running|Bad file|No such file|refused", err):
+                return None
+            _, d, _ = run(["lpstat", "-d"], 5)
+            default = d.split(":", 1)[1].strip() if ":" in d else ""
+            printers = []
+            for name in out.split():
+                _, o, _ = run(["lpoptions", "-p", name], 10)
+                try:
+                    opts = dict(w.split("=", 1) for w in shlex.split(o) if "=" in w)
+                except ValueError:
+                    opts = {}
+                _, jobs, _ = run(["lpstat", "-o", name], 5)
+                printers.append({"name": name, "info": opts.get("printer-info") or name.replace("_", " "),
+                                 "model": opts.get("printer-make-and-model", ""),
+                                 "state": self.STATES.get(opts.get("printer-state", ""), ""),
+                                 "temporary": opts.get("printer-is-temporary") == "true",
+                                 "jobs": len(jobs.splitlines()), "default": name == default})
+            return printers
+
+        bg(work, self.show)
+        if self.timer is None:                     # new printers turn up on their own: look now and then
+            self.timer = GLib.timeout_add_seconds(6, self.tick)
+
+    def tick(self):
+        self.timer = None
+        if self.get_mapped():
+            self.refresh()
+        return False
+
+    def show(self, printers):
+        ui.clear(self.list)
+        if printers is None or isinstance(printers, Exception):
+            self.say("Printing isn't running on this computer. Restart, or run Software Update.")
+            return
+        if not printers:
+            self.list.append(label("No printers yet. Turn your printer on; it can take a minute to appear.",
+                                   "dim", wrap=True))
+        printers.sort(key=lambda p: (not p["default"], p["info"].lower()))
+        for p in printers:
+            r = vbox(8, "row")
+            r.append(label(p["info"]))
+            bits = [b for b in ("Default" if p["default"] else "", p["state"], p["model"]) if b]
+            if p["jobs"]:
+                bits.append(f"{p['jobs']} waiting to print")
+            r.append(label(" · ".join(bits), "dim small", wrap=True))
+            btns = hbox(8)
+            n = p["name"]
+            if not p["default"]:
+                btns.append(ui.button("Make default", lambda n=n: self.act(["lpoptions", "-d", n])))
+            btns.append(ui.button("Print a test page", lambda n=n: self.test(n)))
+            if p["jobs"]:
+                btns.append(ui.button("Cancel printing", lambda n=n: self.act(["cancel", "-a", n], "Printing cancelled.")))
+            if not p["temporary"]:
+                btns.append(ui.button("Remove", lambda n=n: self.act(["lpadmin", "-x", n], "Printer removed.")))
+            r.append(btns)
+            self.list.append(r)
+
+    def say(self, text):
+        self.msg.set_text(text)
+        self.msg.set_visible(bool(text))
+
+    def test(self, name):
+        page = next((f for f in ("/usr/share/cups/data/testprint", "/usr/share/cups/data/default-testpage.pdf")
+                     if os.path.exists(f)), None)
+        if page:
+            self.act(["lp", "-d", name, "-t", "Test page", page], "Test page sent.")
+
+    def act(self, argv, ok=""):
+        def done(res):
+            code, _out, err = res if isinstance(res, tuple) else (1, "", str(res))
+            if code == 0:
+                self.say(ok)
+            elif "Forbidden" in err or "not authorized" in err.lower() or "permission" in err.lower():
+                self.say("Only an administrator can do that. Use Add a printer… to change printers.")
+            else:
+                self.say((err.strip().splitlines() or ["That didn't work."])[-1])
+            self.refresh()
+
+        bg(lambda: run(argv, 20), done)
+
+
 class SoundPage(Page):
     title, icon = "Sound", "audio-speakers-symbolic"
 
@@ -2150,7 +2262,7 @@ class AboutPage(Page):
 
 
 PAGES = [("network", NetworkPage), ("bluetooth", BluetoothPage), ("displays", DisplaysPage), ("sound", SoundPage),
-         ("appearance", AppearancePage), ("input", InputPage), ("shortcuts", ShortcutsPage), ("time", TimePage), ("power", PowerPage),
+         ("printers", PrintersPage), ("appearance", AppearancePage), ("input", InputPage), ("shortcuts", ShortcutsPage), ("time", TimePage), ("power", PowerPage),
          ("privacy", PrivacyPage), ("users", UsersPage), ("updates", UpdatesPage),
          ("about", AboutPage)]
 

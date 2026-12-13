@@ -132,6 +132,21 @@ gir1.2-gtk4layershell-1.0   # lets the GlassOS dock sit on the desktop layer
 libgtk4-layer-shell0        # (the library behind it)
 libcanberra-gtk3-module     # apps play your sound pack for their own events
 
+## Printing (any app's Print button; most printers from the last ten years need no driver)
+cups                        # the print system: queues your pages and talks to the printer
+cups-client                 # lp and lpstat: what Settings > Printers uses to list and test printers
+cups-filters                # turns pages into what printers understand (PDF, PWG raster, PostScript)
+cups-browsed                # adds Wi-Fi and network printers by itself when they turn up
+ipp-usb                     # USB printers and all-in-ones work without a driver, like network ones
+avahi-daemon                # finds printers on your network (Bonjour/AirPrint); set to only look, never announce
+libnss-mdns                 # lets the computer reach printers by their .local names
+cups-pk-helper              # lets Settings add and remove printers after asking for an admin password
+system-config-printer       # "Add a printer..." for older printers that need a driver
+printer-driver-gutenprint   # drivers for older Canon, Epson and many other inkjet and photo printers
+printer-driver-hpcups       # drivers for older HP printers
+printer-driver-escpr        # drivers for older Epson inkjets
+printer-driver-brlaser      # drivers for older Brother laser printers
+
 ## Look and feel
 fonts-inter                 # interface font
 fonts-jetbrains-mono        # terminal font
