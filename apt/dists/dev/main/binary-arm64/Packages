@@ -1,0 +1,32 @@
+Package: glassos-desktop
+Architecture: arm64
+Version: 1:104+2.2.3
+Priority: optional
+Section: misc
+Maintainer: GlassOS <https://github.com/Caleb-Goodnite/GlassOS>
+Installed-Size: 20520
+Depends: adwaita-icon-theme, alsa-utils, avahi-daemon, bash-completion, bibata-cursor-theme, bluez, brightnessctl, ca-certificates, cage, cdrskin, cups, cups-browsed, cups-client, cups-filters, cups-pk-helper, curl, dbus-user-session, dconf-gsettings-backend, dosfstools, e2fsprogs, efibootmgr, eject, exfatprogs, fdisk, ffmpeg, firefox-esr, firmware-atheros, firmware-brcm80211, firmware-iwlwifi, firmware-linux-free, firmware-realtek, flatpak, fonts-dejavu-core, fonts-font-awesome, fonts-inter, fonts-jetbrains-mono, fonts-noto-color-emoji, foot, fuzzel, gir1.2-flatpak-1.0, gir1.2-gtk-4.0, gir1.2-gtk4layershell-1.0, gir1.2-webkit-6.0, greetd, grim, grub-common, grub-efi-arm64-bin, grub2-common, gsettings-desktop-schemas, gstreamer1.0-gl, gstreamer1.0-libav, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-ugly, gvfs, hypridle, hyprland, hyprland-guiutils, hyprlock, imv, initramfs-tools, ipp-usb, iproute2, iputils-ping, less, libcanberra-gtk3-module, libegl1, libgl1, libgl1-mesa-dri, libgles2, libgtk4-layer-shell0, libnotify-bin, libnss-mdns, libpam-systemd, librsvg2-common, libsox-fmt-alsa, libsox-fmt-base, libsox-fmt-mp3, libspa-0.2-bluetooth, linux-image-arm64, live-boot, locales, lsof, mako-notifier, mate-polkit, mousepad, nano, network-manager, nftables, ntfs-3g, os-prober, papirus-icon-theme, parted, pciutils, pipewire, pipewire-alsa, pipewire-pulse, pkexec, playerctl, plymouth, plymouth-label, polkitd, printer-driver-brlaser, printer-driver-escpr, printer-driver-gutenprint, printer-driver-hpcups, procps, psmisc, pulsemixer, python3, python3-gi, python3-gi-cairo, python3-gst-1.0, python3-pyudev, rsync, rtkit, shared-mime-info, slurp, sox, squashfs-tools, sudo, swaybg, system-config-printer, systemd-sysv, systemd-timesyncd, thunar, tlp, tuigreet, udev, udisks2, usbutils, waybar, wireplumber, wl-clipboard, wpasupplicant, xdg-desktop-portal, xdg-desktop-portal-gtk, xdg-user-dirs, xdg-utils, xorriso, xwayland, xz-utils, zstd
+Filename: pool/main/dev/glassos-desktop_104+2.2.3_arm64.deb
+Size: 11804496
+MD5sum: 38ec8d34f2453798cbaef75d3424ce13
+SHA1: dfdb8eb7f8cf89e2cb865740a80e7c2ac384a21a
+SHA256: c8e5d30e8afef0529cb84f0ce3a555124764ae0edc61af30f109ec6610873978
+SHA512: 02fa1787d36f4f8a644cf6f1f5d72ee51ba92be88b78d19d12efee51a3e98550e1ae83a3ef4d9395f402a1d1b8723a4f4015b55bbf5bd7b92e58e9c4d8c3e8d7
+Homepage: https://github.com/Caleb-Goodnite/GlassOS
+Description: GlassOS 2.2.3 (Prism) desktop
+ * Prepare GlassOS 2.2.3 release
+ * Printing: print from any app, with printers found by themselves
+ * Prepare GlassOS 2.2.2 release
+ * Disc Burner: burn M4A, F4A, AAC and ALAC music to CDs
+ * Music: handle audio CD launches
+ * Music: ignore non-audio file selections
+ * Add Glass Music player
+ * Glass Browser: keep cookies after it closes, so you stay signed in
+ * Build: let a reused rootfs pick up new Hyprland libraries
+ * Prepare GlassOS 2.2.1 release
+ * Desktop: discs and USB drives show on the desktop, right-click to eject
+ * Disc Burner: burn files, music CDs and disc images, save and erase discs
+ * Prepare GlassOS 2.2.0 release
+ * Pointer: draw it in software so it shows on every graphics chip
+ * Disk Utility: see and change disks and partitions
+
